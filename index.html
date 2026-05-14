@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Guide App</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #3d64e6;
+        }
+
+        .container {
+            background-color: white;
+            width: 70vmin;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%;
+            padding: 3em;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gap {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .container input {
+            width: 80%;
+            padding: 10px;
+            border: none;
+            outline: none;
+            border-bottom: 2px solid #3d64e6;
+            font-size: 16px;
+        }
+
+        .container button {
+            padding: 10px;
+            width: 20%;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            background-color: #3d64e6;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .container button:hover {
+            opacity: 0.9;
+        }
+
+        .flag {
+            width: 200px;
+        }
+
+        .result img {
+            display: block;
+            margin: 20px auto;
+        }
+
+        .result h1 {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-size: 16px;
+        }
+
+        .column span {
+            font-weight: 500;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="gap">
+            <input type="text" placeholder="Enter a country name here..." id="inp">
+            <button id="btn">Search</button>
+        </div>
+
+        <div class="result" id="result"></div>
+
+    </div>
+    <script>
+        const result = document.getElementById("result")
+        async function addCountry() {
+            const input = document.getElementById("inp").value;
+            const url = `https://restcountries.com/v3.1/name/${input}?fullText=true`;
+            const response = await fetch(url);
+            const data = await response.json();
+            console.log(data)
+            result.innerHTML = `
+        <img src="${data[0].flags.png}" alt="" class="flag">
+        <h1>${data[0].name.common}</h1>
+        <div class="column">
+            <span>Capital: ${data[0].capital[0]}</span>
+            <span>Continent: ${data[0].continents[0]}</span>
+            <span>Population: ${data[0].population}</span>
+            <span>Currency: ${data[0].currencies[Object.keys(data[0].currencies)].name}</span >
+            <span>Common Languages: ${data[0].languages.zho}</span>
+        </div > `
+        }
+        document.getElementById("btn").addEventListener("click", addCountry);
+    </script>
+</body>
+
+</html>
